@@ -1,0 +1,36 @@
+{
+  "name": "firestore-native-router",
+  "version": "0.1.0",
+  "description": "Backend-only Firestore router with dedicated collection databases and default-db fallback reads.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md"
+  ],
+  "keywords": [
+    "firebase",
+    "firestore",
+    "router",
+    "multi-db",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}
+

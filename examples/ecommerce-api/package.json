@@ -1,0 +1,17 @@
+{
+  "name": "ecommerce-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "migrate": "node scripts/migrate-collection.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firestore-native-router": "file:../../packages/firestore-native-router"
+  }
+}
+

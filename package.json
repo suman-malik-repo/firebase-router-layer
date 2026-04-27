@@ -1,0 +1,25 @@
+{
+  "name": "db-router-layer",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "test": "npm run test:unit && npm run test:emulator",
+    "test:unit": "node --test packages/firestore-native-router/test/resolver.test.js",
+    "test:integration": "node --test packages/firestore-native-router/test/integration.test.js",
+    "test:smoke": "node --test examples/ecommerce-api/test/smoke.test.js",
+    "test:migration": "node --test examples/ecommerce-api/test/migration.test.js",
+    "test:emulator": "node scripts/run-emulator-command.js emulators:exec --only firestore --project demo-default \"node scripts/run-emulator-tests.js\"",
+    "seed": "node examples/ecommerce-api/scripts/seed.js",
+    "seed:emulator": "node scripts/run-emulator-command.js emulators:exec --only firestore --project demo-default \"node examples/ecommerce-api/scripts/seed.js\"",
+    "dev:example": "node examples/ecommerce-api/src/server.js",
+    "dev:example:emulator": "node scripts/run-emulator-command.js emulators:exec --only firestore --project demo-default \"node scripts/start-example-emulator.js\""
+  },
+  "devDependencies": {
+    "firebase-tools": "^13.31.2",
+    "supertest": "^7.1.0"
+  }
+}
