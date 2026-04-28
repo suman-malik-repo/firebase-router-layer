@@ -53,7 +53,8 @@ This is a small npm workspace/monorepo.
 ```text
 db-router-layer/
   packages/
-    firestore-native-router/     reusable router package
+    firestore-db-router/         final publishable router package
+    firestore-native-router/     legacy/reference router package
   examples/
     ecommerce-api/               demo Express API using the router
   shared/                        shared demo and emulator helpers
@@ -72,19 +73,20 @@ db-router-layer/
 
 The most important parts are:
 
-- `packages/firestore-native-router`: the actual router package
+- `packages/firestore-db-router`: the final publishable router package
+- `packages/firestore-native-router`: the original legacy/reference package
 - `examples/ecommerce-api`: an example backend app that consumes the package
 - `shared/demoConfig.js`: the demo routing map
 - `scripts/`: helper scripts for running tests and the emulator
 
 In this codebase, a "database key" means one configured Firestore target managed by Firebase Admin. In the demo, each target uses a separate emulator project id such as `demo-users` or `demo-orders`. In production, each target can point to a real Firebase project with its own credentials.
 
-## 3. Package: `firestore-native-router`
+## 3. Package: `firestore-db-router`
 
 Location:
 
 ```text
-packages/firestore-native-router/
+packages/firestore-db-router/
 ```
 
 This is the reusable npm package. It is the main product of this repository.
@@ -92,7 +94,7 @@ This is the reusable npm package. It is the main product of this repository.
 It exposes:
 
 ```js
-import { createFirestoreRouter } from "firestore-native-router";
+import { createFirestoreRouter } from "firestore-db-router";
 ```
 
 The package creates a `FirestoreRouter` instance. That router looks like a normal Firestore object for common backend use cases.
@@ -282,7 +284,7 @@ This keeps writes predictable and avoids duplicate writes.
 These files live in:
 
 ```text
-packages/firestore-native-router/src/
+packages/firestore-db-router/src/
 ```
 
 ### `index.js`
@@ -391,7 +393,7 @@ Defines package-specific error classes:
 Location:
 
 ```text
-packages/firestore-native-router/index.d.ts
+packages/firestore-db-router/dist/index.d.ts
 ```
 
 This file describes the public API for TypeScript users.
@@ -421,7 +423,7 @@ This is a demo Express API that shows how a backend would use the router.
 It depends on the local package:
 
 ```json
-"firestore-native-router": "file:../../packages/firestore-native-router"
+"firestore-db-router": "file:../../packages/firestore-db-router"
 ```
 
 The app is not the main product. It is a working example and test target.
@@ -812,7 +814,7 @@ Working flow:
 File:
 
 ```text
-packages/firestore-native-router/test/resolver.test.js
+packages/firestore-db-router/test/resolver.test.ts
 ```
 
 Covers:
@@ -828,7 +830,7 @@ Covers:
 File:
 
 ```text
-packages/firestore-native-router/test/integration.test.js
+packages/firestore-db-router/test/integration.test.ts
 ```
 
 Covers:

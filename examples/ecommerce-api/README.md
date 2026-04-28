@@ -1,6 +1,6 @@
 # Ecommerce API Example
 
-This example API consumes `firestore-native-router` from a local `file:` dependency and exposes a few small CRUD endpoints.
+This example API consumes `firestore-db-router` from a local `file:` dependency and exposes a few small CRUD endpoints.
 
 ## Collections
 

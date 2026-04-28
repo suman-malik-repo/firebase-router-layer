@@ -1,0 +1,55 @@
+{
+  "name": "firestore-db-router",
+  "version": "1.0.0",
+  "description": "Backend Firestore router for splitting top-level collections across Firebase projects or Firestore databases.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "author": "Suman",
+  "license": "MIT",
+  "keywords": [
+    "firebase",
+    "firestore",
+    "router",
+    "multi-db",
+    "database-router",
+    "firebase-admin",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/resolver.test.ts",
+    "test:emulator": "tsx --test test/integration.test.ts",
+    "pack:dry-run": "npm pack --dry-run",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "firebase-admin": ">=12.7.0 <14"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.5",
+    "firebase-admin": "^13.8.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

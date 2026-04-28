@@ -7,16 +7,19 @@
     "examples/*"
   ],
   "scripts": {
-    "test": "npm run test:unit && npm run test:emulator",
-    "test:unit": "node --test packages/firestore-native-router/test/resolver.test.js",
-    "test:integration": "node --test packages/firestore-native-router/test/integration.test.js",
-    "test:smoke": "node --test examples/ecommerce-api/test/smoke.test.js",
-    "test:migration": "node --test examples/ecommerce-api/test/migration.test.js",
+    "build": "npm run build -w firestore-db-router",
+    "typecheck": "npm run typecheck -w firestore-db-router",
+    "test": "npm run typecheck && npm run test:unit && npm run test:emulator",
+    "test:unit": "npm run test -w firestore-db-router",
+    "test:integration": "npm run build -w firestore-db-router && npm run test:emulator -w firestore-db-router",
+    "test:smoke": "npm run build -w firestore-db-router && node --test examples/ecommerce-api/test/smoke.test.js",
+    "test:migration": "npm run build -w firestore-db-router && node --test examples/ecommerce-api/test/migration.test.js",
     "test:emulator": "node scripts/run-emulator-command.js emulators:exec --only firestore --project demo-default \"node scripts/run-emulator-tests.js\"",
-    "seed": "node examples/ecommerce-api/scripts/seed.js",
-    "seed:emulator": "node scripts/run-emulator-command.js emulators:exec --only firestore --project demo-default \"node examples/ecommerce-api/scripts/seed.js\"",
-    "dev:example": "node examples/ecommerce-api/src/server.js",
-    "dev:example:emulator": "node scripts/run-emulator-command.js emulators:exec --only firestore --project demo-default \"node scripts/start-example-emulator.js\""
+    "pack:dry-run": "npm run pack:dry-run -w firestore-db-router",
+    "seed": "npm run build -w firestore-db-router && node examples/ecommerce-api/scripts/seed.js",
+    "seed:emulator": "npm run build -w firestore-db-router && node scripts/run-emulator-command.js emulators:exec --only firestore --project demo-default \"node examples/ecommerce-api/scripts/seed.js\"",
+    "dev:example": "npm run build -w firestore-db-router && node examples/ecommerce-api/src/server.js",
+    "dev:example:emulator": "npm run build -w firestore-db-router && node scripts/run-emulator-command.js emulators:exec --only firestore --project demo-default \"node scripts/start-example-emulator.js\""
   },
   "devDependencies": {
     "firebase-tools": "^13.31.2",

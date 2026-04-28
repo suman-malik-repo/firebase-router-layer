@@ -1,7 +1,12 @@
 import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const npmCli = process.env.npm_execpath || require.resolve("npm/bin/npm-cli.js");
 
 const commands = [
-  [process.execPath, ["--test", "packages/firestore-native-router/test/integration.test.js"]],
+  [process.execPath, [npmCli, "run", "build", "-w", "firestore-db-router"]],
+  [process.execPath, [npmCli, "run", "test:emulator", "-w", "firestore-db-router"]],
   [process.execPath, ["--test", "examples/ecommerce-api/test/smoke.test.js"]],
   [process.execPath, ["--test", "examples/ecommerce-api/test/migration.test.js"]],
 ];
@@ -29,4 +34,3 @@ function runCommand(command, args) {
 for (const [command, args] of commands) {
   await runCommand(command, args);
 }
-
